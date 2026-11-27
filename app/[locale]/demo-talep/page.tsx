@@ -3,6 +3,7 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/layout/page-header";
+import { getIlSecenekleri } from "@/lib/forms/iller";
 import { DemoForm } from "@/components/forms/demo-form";
 import { FormMessages } from "@/components/forms/form-messages";
 import { BrowserFrame } from "@/components/mockups/browser-frame";
@@ -24,6 +25,8 @@ export default async function DemoPage({ params }: PageProps<"/[locale]/demo-tal
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
   const t = await getTranslations("demoPage");
+  // Değer CRM il kodu; liste CRM'den, ulaşılamazsa sabit listeden
+  const provinces = await getIlSecenekleri();
   const m = await getTranslations("mockups");
   const phone: string = CONTACT.phone;
   const email: string = CONTACT.email;
@@ -46,7 +49,7 @@ export default async function DemoPage({ params }: PageProps<"/[locale]/demo-tal
               </p>
             </div>
             <FormMessages>
-              <DemoForm />
+              <DemoForm provinces={provinces} />
             </FormMessages>
           </div>
 

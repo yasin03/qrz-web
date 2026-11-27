@@ -11,7 +11,12 @@ import {
   TextField,
 } from "./form-kit";
 
-export function ContactForm() {
+export function ContactForm({
+  provinces,
+}: {
+  /** 81 il (value = CRM il kodu, label = ad); sunucudan gelir */
+  provinces: { value: string; label: string }[];
+}) {
   const t = useTranslations("forms");
   return (
     <ServerForm
@@ -22,9 +27,11 @@ export function ContactForm() {
         email: "",
         phone: "",
         company: "",
+        province: "",
         subject: "",
         message: "",
         consent: false,
+        marketing: false,
       }}
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -39,17 +46,23 @@ export function ContactForm() {
         <TextField name="phone" type="tel" inputMode="tel" autoComplete="tel" />
         <TextField name="company" autoComplete="organization" />
       </div>
-      <SelectField
-        name="subject"
-        required
-        options={CONTACT_SUBJECTS.map((value) => ({
-          value,
-          label: t(`options.subject.${value}`),
-        }))}
-      />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <SelectField name="province" options={provinces} />
+        <SelectField
+          name="subject"
+          required
+          options={CONTACT_SUBJECTS.map((value) => ({
+            value,
+            label: t(`options.subject.${value}`),
+          }))}
+        />
+      </div>
       <TextAreaField name="message" required rows={5} />
       <ConsentField>
         <ConsentText />
+      </ConsentField>
+      <ConsentField name="marketing" required={false}>
+        {t("marketingConsent")}
       </ConsentField>
     </ServerForm>
   );

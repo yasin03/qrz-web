@@ -84,6 +84,8 @@ Bu sayede dil seçici, breadcrumb ve sitemap ek eşleme bilmeden doğru adresi �
 
 ## Yayın
 
-`npm run build` → `.next/standalone` + `.next/static` + `public` sunucuya kopyalanır, pm2 ile `node server.js` (detaylar Faz 9).
+`npm run build` → `.next/standalone` + `.next/static` + `public` sunucuya kopyalanır, pm2 ile `node server.js`. Adım adım rehber, IIS yapılandırması ve yayın sonrası kontroller: [`deploy/README.md`](deploy/README.md).
+
+**Eski WordPress adresleri:** `config/legacy-redirects.ts` (next.config `redirects()` ile kalıcı yönlendirme).
 
 > **Dil yönlendirmesi neden proxy'de değil:** next-intl proxy'si iç rewrite'ı mutlak URL olarak yazar; standalone `server.js` sunucu adı ya da `127.0.0.1` ile başlatıldığında bu dış istek sayılır ve `ERR_TOO_MANY_REDIRECTS` oluşur. Bu yüzden eşlemeler `i18n/url-rules.ts` ile `next.config.ts` içinde yapılır; sunucuda `HOSTNAME` ayarı gerekmez. `proxy.ts` geri eklenmemeli. `i18n/routing.ts` next.config tarafından da yüklendiği için içindeki importlar göreli olmalı (`@/` takma adı orada çözülmez). Örnek pm2 ayarı: `ecosystem.config.cjs` (port 3002).

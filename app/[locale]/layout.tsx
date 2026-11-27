@@ -10,7 +10,7 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteSchema } from "@/components/seo/site-schema";
 import { Toaster } from "@/components/ui/toaster";
 import { routing } from "@/i18n/routing";
-import { SITE_NAME, SITE_URL } from "@/config/site";
+import { GOOGLE_SITE_VERIFICATION, SITE_NAME, SITE_URL } from "@/config/site";
 import { robotsFor } from "@/lib/seo";
 import "../globals.css";
 
@@ -39,6 +39,8 @@ export async function generateMetadata({
     description: t("defaultDescription"),
     applicationName: SITE_NAME,
     robots: robotsFor(),
+    // Google Search Console "HTML etiketi" doğrulaması (DNS ile doğrulanan alan mülkünde gerekmez)
+    ...(GOOGLE_SITE_VERIFICATION && { verification: { google: GOOGLE_SITE_VERIFICATION } }),
   };
 }
 

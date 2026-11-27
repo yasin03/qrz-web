@@ -3568,6 +3568,7 @@
     "select": "Seçin",
     "consent": "<kvkk>KVKK Aydınlatma Metni</kvkk>'ni ve <privacy>Gizlilik Politikası</privacy>'nı okudum; bilgilerimin talebimi yanıtlamak amacıyla işlenmesini kabul ediyorum.",
     "deleteConsent": "Bilgilerimin doğru olduğunu ve yasal saklama yükümlülüğü bulunan verilerin süre sonuna kadar saklanacağını okudum, anladım.",
+    "marketingConsent": "Kampanya, yenilik ve bilgilendirmeler için benimle e-posta, SMS ve telefonla iletişime geçilmesine izin veriyorum.",
     "deleteMessageLabel": "Açıklama",
     "submit": {
       "demo": "Demo Talebini Gönder",
@@ -3590,7 +3591,7 @@
       },
       "phone": {
         "label": "Telefon",
-        "placeholder": "05xx xxx xx xx"
+        "placeholder": "5xx xxx xx xx"
       },
       "employees": {
         "label": "Personel sayısı"
@@ -3611,6 +3612,9 @@
       "business": {
         "label": "Faaliyet alanınız",
         "placeholder": "Ör. yazılım satışı, mali müşavirlik"
+      },
+      "marketing": {
+        "label": "Ticari ileti izni"
       },
       "username": {
         "label": "Kullanıcı adı veya telefon",
@@ -3675,6 +3679,7 @@
     "mail": {
       "consent": "KVKK onayı",
       "consentGiven": "Verildi",
+      "consentNotGiven": "Verilmedi",
       "language": "Dil",
       "subjects": {
         "demo": "Demo talebi",

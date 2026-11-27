@@ -2,17 +2,20 @@
 
 // Formların Server Action'ı. JS kapalıyken de çalışır (form normal POST olarak gelir,
 // sonuç useActionState ile sunucuda render edilir).
+// Demo / iletişim / bayilik → CRM'e Kontak (lib/forms/crm.ts). Hesap silme → KVKK e-postası.
 
 import { headers } from "next/headers";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { LEGAL_ENTITY } from "@/config/legal";
-import { getProvinceBySlug } from "@/config/provinces";
+import { ilAdi } from "./iller";
 import { routing } from "@/i18n/routing";
+import { sendToCrm } from "./crm";
 import { sendFormMail, type MailField } from "./mail";
 import { rateLimit } from "./rate-limit";
 import {
   FORM_KINDS,
+  isCrmFormKind,
   FORM_META_FIELDS,
   FORM_SCHEMAS,
   HONEYPOT_FIELD,
@@ -62,7 +65,10 @@ export async function submitForm(
   if (!FORM_KINDS.includes(kind)) return { status: "error", code: "server", at };
 
   // Bot: başarılı görünür ama e-posta gönderilmez
-  if (asText(honeypot).trim() !== "") return { status: "success", at };
+  if (asText(honeypot).trim() !== "") {
+    console.warn(`[form] ${kind}: honeypot dolu, gönderim bot sayılıp yok sayıldı.`);
+    return { status: "success", at };
+  }
 
   const parsed = FORM_SCHEMAS[kind].safeParse(values);
   if (!parsed.success) {
@@ -80,7 +86,7 @@ export async function submitForm(
     return { status: "error", code: "rateLimited", values, at };
   }
 
-  // E-posta iç kullanım içindir: etiketler her zaman Türkçe
+  // E-posta ve CRM kaydı iç kullanım içindir: etiketler her zaman Türkçe
   const t = await getTranslations({ locale: "tr", namespace: "forms" });
   const data = parsed.data as Record<string, unknown>;
   const label = (field: string) =>
@@ -89,7 +95,7 @@ export async function submitForm(
       : field;
 
   const fields: MailField[] = Object.entries(data)
-    .filter(([key]) => key !== "consent")
+    .filter(([key]) => key !== "consent" && key !== "marketing")
     .map(([key, value]) => {
       let text = asText(value);
       if (key === "modules" && Array.isArray(value)) {
@@ -101,7 +107,7 @@ export async function submitForm(
       } else if (key === "subject") {
         text = t(`options.subject.${value}` as "options.subject.sales");
       } else if (key === "province") {
-        text = getProvinceBySlug(String(value))?.name ?? text;
+        text = ilAdi(String(value)) ?? text;
       }
       return { label: label(key), value: text };
     });
@@ -113,8 +119,39 @@ export async function submitForm(
     },
   );
 
-  const to =
-    kind === "deleteAccount" ? LEGAL_ENTITY.kvkkEmail : (process.env.CONTACT_TO ?? "");
+  if (isCrmFormKind(kind)) {
+    const marketing = data.marketing === true;
+    // İzin kaydının kanıtı: ne zaman, hangi kanaldan verildi
+    fields.push({
+      label: t("fields.marketing.label"),
+      value: marketing
+        ? `${t("mail.consentGiven")} (${new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}, web formu)`
+        : t("mail.consentNotGiven"),
+    });
+
+    const konu =
+      kind === "contact"
+        ? `${t("mail.subjects.contact")}: ${t(`options.subject.${data.subject}` as "options.subject.sales")}`
+        : t(`mail.subjects.${kind}`);
+
+    const result = await sendToCrm({
+      kind,
+      name: asText(data.name),
+      email: asText(data.email),
+      company: asText(data.company) || undefined,
+      phone: asText(data.phone) || undefined,
+      ilKodu: asText(data.province) || undefined,
+      iletisimIzni: marketing,
+      konu,
+      aciklama: fields.map((f) => `${f.label}: ${f.value || "-"}`).join("\n"),
+    });
+
+    if (result === "failed") return { status: "error", code: "server", values, at };
+    return { status: "success", at };
+  }
+
+  // Buraya sadece hesap silme talebi gelir (CRM formları yukarıda döndü)
+  const to = LEGAL_ENTITY.kvkkEmail;
   const subjectName = asText(data.company || data.name);
 
   const result = await sendFormMail({

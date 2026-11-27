@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/layout/page-header";
 import { FormMessages } from "@/components/forms/form-messages";
+import { getIlSecenekleri } from "@/lib/forms/iller";
 import { PartnerForm } from "@/components/forms/partner-form";
 import { BrowserFrame } from "@/components/mockups/browser-frame";
 import { Reveal } from "@/components/motion/reveal";
@@ -16,7 +17,6 @@ import {
   richTags,
 } from "@/components/sections/home/parts";
 import { IconCard } from "@/components/sections/icon-card";
-import { PROVINCES } from "@/config/provinces";
 import { pageMetadata } from "@/lib/seo";
 import companies from "@/public/screenshots/admin/coklu-sirket-sube-yonetimi.webp";
 
@@ -44,7 +44,8 @@ export default async function PartnersPage({
   setRequestLocale(locale);
   const t = await getTranslations("partnersPage");
   const steps = t.raw("steps.items") as { title: string; text: string }[];
-  const provinces = PROVINCES.map((p) => ({ value: p.slug, label: p.name }));
+  // Değer CRM il kodu; liste CRM'den, ulaşılamazsa sabit listeden
+  const provinces = await getIlSecenekleri();
 
   return (
     <>

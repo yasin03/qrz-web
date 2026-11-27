@@ -13,7 +13,7 @@ import {
 export function PartnerForm({
   provinces,
 }: {
-  /** 81 il (slug + ad); sunucudan gelir */
+  /** 81 il (value = CRM il kodu, label = ad); sunucudan gelir */
   provinces: { value: string; label: string }[];
 }) {
   const t = useTranslations("forms");
@@ -30,6 +30,7 @@ export function PartnerForm({
         business: "",
         message: "",
         consent: false,
+        marketing: false,
       }}
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -51,6 +52,9 @@ export function PartnerForm({
       <TextAreaField name="message" />
       <ConsentField>
         <ConsentText />
+      </ConsentField>
+      <ConsentField name="marketing" required={false}>
+        {t("marketingConsent")}
       </ConsentField>
     </ServerForm>
   );

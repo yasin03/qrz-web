@@ -10,6 +10,9 @@ export const IS_INDEXABLE = process.env.NEXT_PUBLIC_SITE_ENV !== "staging";
 
 export const SITE_NAME = "QR Zaman";
 
+/** Google Search Console HTML etiketi doğrulama kodu (boşsa etiket basılmaz). */
+export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "";
+
 export const PANEL_URL = "https://app.qrzaman.com.tr";
 export const PANEL_LOGIN_URL = `${PANEL_URL}/login`;
 

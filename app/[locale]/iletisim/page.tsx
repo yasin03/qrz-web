@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ContactPage as ContactPageSchema } from "schema-dts";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/layout/page-header";
+import { getIlSecenekleri } from "@/lib/forms/iller";
 import { ContactForm } from "@/components/forms/contact-form";
 import { FormMessages } from "@/components/forms/form-messages";
 import { ArrowLink } from "@/components/sections/home/parts";
@@ -28,6 +29,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/ileti
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
   const t = await getTranslations("contactPage");
+  // Değer CRM il kodu; liste CRM'den, ulaşılamazsa sabit listeden
+  const provinces = await getIlSecenekleri();
   const phone: string = CONTACT.phone;
   const email: string = CONTACT.email;
   const address: readonly string[] = CONTACT.address.lines;
@@ -125,7 +128,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/ileti
               </p>
             </div>
             <FormMessages>
-              <ContactForm />
+              <ContactForm provinces={provinces} />
             </FormMessages>
           </div>
           <aside

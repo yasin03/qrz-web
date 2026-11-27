@@ -3582,6 +3582,7 @@
     "select": "Select",
     "consent": "I have read the <kvkk>Data Protection Notice</kvkk> and the <privacy>Privacy Policy</privacy>, and I agree that my details are processed to respond to my request.",
     "deleteConsent": "I confirm that my details are correct and I understand that data subject to legal retention will be kept until the end of that period.",
+    "marketingConsent": "I agree to be contacted by email, SMS and phone about campaigns, product news and updates.",
     "deleteMessageLabel": "Details",
     "submit": {
       "demo": "Send Demo Request",
@@ -3604,7 +3605,7 @@
       },
       "phone": {
         "label": "Phone",
-        "placeholder": "05xx xxx xx xx"
+        "placeholder": "5xx xxx xx xx"
       },
       "employees": {
         "label": "Number of employees"
@@ -3625,6 +3626,9 @@
       "business": {
         "label": "Line of business",
         "placeholder": "e.g. software reseller, accounting firm"
+      },
+      "marketing": {
+        "label": "Commercial communication consent"
       },
       "username": {
         "label": "Username or phone",
@@ -3689,6 +3693,7 @@
     "mail": {
       "consent": "KVKK consent",
       "consentGiven": "Given",
+      "consentNotGiven": "Not given",
       "language": "Language",
       "subjects": {
         "demo": "Demo request",

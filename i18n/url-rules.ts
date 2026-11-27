@@ -36,8 +36,11 @@ function assertPlain(path: string) {
   return path;
 }
 
-// Önek dışı ilk segment: diğer diller, varsayılan dil, Next iç yolları; noktalı yollar
-// (dosyalar: sitemap.xml, robots.txt, görseller) dosya sistemi tarafından karşılanır.
+// Önek dışı ilk segment: diğer diller, varsayılan dil, Next iç yolları.
+// Noktalı yollar hariç tutulmaz: gerçek dosyalar (sitemap.xml, robots.txt, public/*) afterFiles
+// rewrite'larından önce dosya sistemi tarafından karşılanır. Hariç tutulurlarsa /wp-login.php gibi
+// bot istekleri [locale]="wp-login.php" olarak eşleşir; 404 sayfası locale'i headers()'tan okur ve
+// "Page changed from static to dynamic" hatasıyla 500 döner.
 const reserved = [...routing.locales, "api", "_next", "_vercel"]
   .map((s) => `${s}(?:/|$)`)
   .join("|");
@@ -59,7 +62,7 @@ export function localeRewrites(): { afterFiles: Rewrite[] } {
       ...enRules,
       { source: "/", destination: `/${defaultLocale}` },
       {
-        source: `/:path((?!${reserved})(?!.*\\.).+)`,
+        source: `/:path((?!${reserved}).+)`,
         destination: `/${defaultLocale}/:path`,
       },
     ],

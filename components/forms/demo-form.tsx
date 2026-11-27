@@ -12,7 +12,12 @@ import {
   TextField,
 } from "./form-kit";
 
-export function DemoForm() {
+export function DemoForm({
+  provinces,
+}: {
+  /** 81 il (value = CRM il kodu, label = ad); sunucudan gelir */
+  provinces: { value: string; label: string }[];
+}) {
   const t = useTranslations("forms");
   return (
     <ServerForm
@@ -24,9 +29,11 @@ export function DemoForm() {
         email: "",
         phone: "",
         employees: "",
+        province: "",
         modules: [],
         message: "",
         consent: false,
+        marketing: false,
       }}
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -41,14 +48,17 @@ export function DemoForm() {
         />
         <TextField name="phone" type="tel" inputMode="tel" required autoComplete="tel" />
       </div>
-      <SelectField
-        name="employees"
-        required
-        options={EMPLOYEE_RANGES.map((value) => ({
-          value,
-          label: t(`options.employees.${value}`),
-        }))}
-      />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <SelectField
+          name="employees"
+          required
+          options={EMPLOYEE_RANGES.map((value) => ({
+            value,
+            label: t(`options.employees.${value}`),
+          }))}
+        />
+        <SelectField name="province" required options={provinces} />
+      </div>
       <CheckboxGroup
         name="modules"
         options={DEMO_MODULES.map((value) => ({
@@ -59,6 +69,9 @@ export function DemoForm() {
       <TextAreaField name="message" />
       <ConsentField>
         <ConsentText />
+      </ConsentField>
+      <ConsentField name="marketing" required={false}>
+        {t("marketingConsent")}
       </ConsentField>
     </ServerForm>
   );

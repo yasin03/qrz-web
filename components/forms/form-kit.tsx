@@ -30,6 +30,7 @@ import { submitForm } from "@/lib/forms/actions";
 import {
   FORM_META_FIELDS,
   FORM_SCHEMAS,
+  formatPhone,
   HONEYPOT_FIELD,
   INITIAL_FORM_STATE,
   type FormKind,
@@ -179,9 +180,10 @@ export function ServerForm({
 function Honeypot() {
   return (
     <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      {/* Etiket ve ad otomatik doldurmanın tanıyacağı bir alana benzememeli */}
       <label>
-        Website
-        <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+        Bu alanı boş bırakın
+        <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="new-password" />
       </label>
     </div>
   );
@@ -290,6 +292,10 @@ export function TextField({
   inputMode?: "email" | "tel" | "text";
 }) {
   const { register } = useFormContext();
+  const field = register(name);
+  // Telefon yazarken "555 444 33 22" olarak gruplanır; sunucuya giden değer
+  // şemada boşluksuz 10 haneye çevrilir (lib/forms/schemas.ts → phoneDigits).
+  const telefon = type === "tel";
   const { label, placeholder } = useFieldText(name);
   const error = useFieldError(name);
   const serverValue = useServerValue(name);
@@ -312,9 +318,20 @@ export function TextField({
         aria-required={required || undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        defaultValue={typeof serverValue === "string" ? serverValue : undefined}
+        defaultValue={
+          typeof serverValue === "string"
+            ? telefon
+              ? formatPhone(serverValue)
+              : serverValue
+            : undefined
+        }
+        maxLength={telefon ? 13 : undefined}
         className={inputClass}
-        {...register(name)}
+        {...field}
+        onChange={(event) => {
+          if (telefon) event.target.value = formatPhone(event.target.value);
+          return field.onChange(event);
+        }}
       />
     </FieldShell>
   );
@@ -444,12 +461,18 @@ export function CheckboxGroup({
   );
 }
 
-/** KVKK onay kutusu: metin içindeki linkler çağıran taraftan gelir */
+/**
+ * Onay kutusu: metin içindeki linkler çağıran taraftan gelir.
+ * Varsayılan KVKK onayıdır (zorunlu); ticari ileti izni gibi isteğe bağlı
+ * kutularda required={false} verilir.
+ */
 export function ConsentField({
   name = "consent",
+  required = true,
   children,
 }: {
   name?: string;
+  required?: boolean;
   children: ReactNode;
 }) {
   const { register } = useFormContext();
@@ -462,7 +485,7 @@ export function ConsentField({
         <input
           id={id}
           type="checkbox"
-          aria-required="true"
+          aria-required={required ? true : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           defaultChecked={serverValue === "on" ? true : undefined}
