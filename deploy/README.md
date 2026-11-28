@@ -53,6 +53,10 @@ Sunucu yeniden başladığında pm2'nin açılması için `pm2-installer` veya `
    - `http://` ve `www.` isteklerini tek adımda `https://qrzaman.com.tr/...` adresine **301** ile yönlendirir,
    - kalan her isteği Next'e iletir,
    - `X-Powered-By` ve `Server` başlıklarını gizler, HSTS ekler.
+5. **Form gönderimi (Server Action):** Next, isteğin `Origin`'ini `X-Forwarded-Host` / `Host` ile karşılaştırır.
+   Proxy host'u `127.0.0.1:3002` olarak iletirse formlar `Invalid Server Actions request` ile 500 verir.
+   Bu yüzden `next.config.ts` → `experimental.serverActions.allowedOrigins` içinde `qrzaman.com.tr` ve
+   `www.qrzaman.com.tr` açıkça izinlidir. Alan adı değişirse bu liste de güncellenir.
 
 ### Sıkıştırma ve önbellek
 

@@ -41,6 +41,14 @@ const PUBLIC_ASSET_SOURCES = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  experimental: {
+    serverActions: {
+      // Form gönderimi (Server Action) CSRF koruması Origin'i Host / X-Forwarded-Host ile
+      // karşılaştırır. IIS ARR proxy'si Host'u 127.0.0.1:3002 olarak iletirse eşleşmez ve
+      // "Invalid Server Actions request" ile 500 döner; kendi alan adımız açıkça izinli.
+      allowedOrigins: ["qrzaman.com.tr", "www.qrzaman.com.tr"],
+    },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

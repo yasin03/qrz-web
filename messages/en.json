@@ -3581,6 +3581,7 @@
     "optional": "optional",
     "select": "Select",
     "consent": "I have read the <kvkk>Data Protection Notice</kvkk> and the <privacy>Privacy Policy</privacy>, and I agree that my details are processed to respond to my request.",
+    "opensInNewTab": "(opens in a new tab)",
     "deleteConsent": "I confirm that my details are correct and I understand that data subject to legal retention will be kept until the end of that period.",
     "marketingConsent": "I agree to be contacted by email, SMS and phone about campaigns, product news and updates.",
     "deleteMessageLabel": "Details",

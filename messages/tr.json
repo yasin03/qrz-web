@@ -3567,6 +3567,7 @@
     "optional": "isteğe bağlı",
     "select": "Seçin",
     "consent": "<kvkk>KVKK Aydınlatma Metni</kvkk>'ni ve <privacy>Gizlilik Politikası</privacy>'nı okudum; bilgilerimin talebimi yanıtlamak amacıyla işlenmesini kabul ediyorum.",
+    "opensInNewTab": "(yeni sekmede açılır)",
     "deleteConsent": "Bilgilerimin doğru olduğunu ve yasal saklama yükümlülüğü bulunan verilerin süre sonuna kadar saklanacağını okudum, anladım.",
     "marketingConsent": "Kampanya, yenilik ve bilgilendirmeler için benimle e-posta, SMS ve telefonla iletişime geçilmesine izin veriyorum.",
     "deleteMessageLabel": "Açıklama",
