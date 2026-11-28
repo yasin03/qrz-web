@@ -31,6 +31,9 @@ robocopy public .next\standalone\public /MIR
 copy ecosystem.config.cjs .next\standalone\
 ```
 
+> `server.js` Next'in build'de ürettiği dosyadır, elle yazılmaz. `next({ ... })` ile kurulan özel sunucu
+> `output: "standalone"` ile uyumsuzdur (log'da `"next start" does not work with "output: standalone"` uyarısı).
+
 Ardından `.next\standalone` içeriğini yayın klasörüne kopyalayın (ör. `C:\sites\qrz-web`) ve:
 
 ```powershell
