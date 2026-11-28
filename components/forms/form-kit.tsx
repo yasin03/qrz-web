@@ -179,7 +179,7 @@ export function ServerForm({
 /** Botların doldurduğu gizli alan (ekran okuyucudan ve klavyeden de gizli) */
 function Honeypot() {
   return (
-    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <div aria-hidden="true" className="absolute left-[9999px] h-px w-px overflow-hidden">
       {/* Etiket ve ad otomatik doldurmanın tanıyacağı bir alana benzememeli */}
       <label>
         Bu alanı boş bırakın

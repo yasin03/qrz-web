@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/layout/page-header";
 import { FormMessages } from "@/components/forms/form-messages";
-import { getIlSecenekleri } from "@/lib/forms/iller";
+import { IL_SECENEKLERI } from "@/lib/forms/iller";
 import { PartnerForm } from "@/components/forms/partner-form";
 import { BrowserFrame } from "@/components/mockups/browser-frame";
 import { Reveal } from "@/components/motion/reveal";
@@ -45,7 +45,6 @@ export default async function PartnersPage({
   const t = await getTranslations("partnersPage");
   const steps = t.raw("steps.items") as { title: string; text: string }[];
   // Değer CRM il kodu; liste CRM'den, ulaşılamazsa sabit listeden
-  const provinces = await getIlSecenekleri();
 
   return (
     <>
@@ -54,7 +53,7 @@ export default async function PartnersPage({
       {/* 1. Neden QR Zaman bayisi? */}
       <section aria-labelledby="neden-bayi" className="pt-14 pb-8 md:pt-24 md:pb-12">
         <Container className="flex flex-col gap-8 md:gap-11">
-          <Reveal className="flex max-w-[760px] flex-col gap-3.5">
+          <Reveal className="flex max-w-190 flex-col gap-3.5">
             <Pill>{t("benefits.eyebrow")}</Pill>
             <h2 id="neden-bayi" className={h2Class}>
               {t.rich("benefits.title", richTags())}
@@ -103,7 +102,7 @@ export default async function PartnersPage({
       {/* 3. Süreç */}
       <section aria-labelledby="bayilik-sureci" className="bg-surface py-14 md:py-24">
         <Container className="flex flex-col gap-8 md:gap-11">
-          <Reveal className="flex max-w-[760px] flex-col gap-3.5">
+          <Reveal className="flex max-w-190 flex-col gap-3.5">
             <h2 id="bayilik-sureci" className={h2Class}>
               {t.rich("steps.title", richTags())}
             </h2>
@@ -152,7 +151,7 @@ export default async function PartnersPage({
           </Reveal>
           <div className="min-w-0">
             <FormMessages>
-              <PartnerForm provinces={provinces} />
+              <PartnerForm provinces={IL_SECENEKLERI} />
             </FormMessages>
           </div>
         </Container>
